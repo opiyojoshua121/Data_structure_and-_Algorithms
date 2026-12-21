@@ -1,62 +1,65 @@
 #include<iostream>
-
-#define MAXSIZE 100 // maximam elements of array
+#include<stdexcept>
+// array based stack implementation
 // define class stack
 class Stack{
 private:
-int stack[MAXSIZE];
-int top = -1;
+int* stack;
+int top;
+int size;
 public:
+ Stack(int size):size(size),top(-1){
+    stack = new int[size];
+ }
+ ~Stack(){
+    delete[] stack;
+ }
 // isEmpty operation
-bool isEmpty()
+bool isEmpty()const
 {
- //return true if stack has no element
-  if(top < 0)
-   return true;
-   // return false if stack has atleas one element
-  else 
-   return false;
+ return top == -1;
 }
 // is full operation
 bool isFull()
 {
- // return true if the stack is full
- if(top == MAXSIZE)
-   return true;
-   // return false if stack have atleast one space free
- else 
-   return false;
+ return top == size -1;
 }
 int peek()
 {
     // return the element on the top of stack if stack contain atleast one element
-    if(!isEmpty())
+    if(isEmpty())
+       throw std::underflow_error("the stack is empty");
     return stack[top];
-    else
-    std::cout<<"the stack is empty";
 }
 // adding element on the stack
 void push(int data)
 {
-if(!isFull())
-{
-    top++;
-    stack[top] = data;
-}
-else
-  std::cout<<"could not insert data! stack is full\n";
+if(isFull())
+ throw std::overflow_error("the data can not be inserted the stack is full");
+top++;
+stack[top] = data;
 }
 // removes element from stack
 void pop()
 {
-if(!isEmpty())
- top--;
-else
-std::cout<<"stack underflow!  the  stack is empty";
+if(isEmpty())
+ throw std::underflow_error("stack is empty");
+top--;
 }
-int size()
+int length()
 {
     return top + 1;
 }
 
 };
+int main(){
+Stack s(10);
+s.push(45);
+s.push(33);
+s.push(12);
+s.push(32);
+std::cout<<"top: "<<s.peek()<<" size: "<<s.length()<<"\n";
+s.pop();
+std::cout<<"top after pop opetaration: "<<s.peek()<<" size: "<<s.length();
+return 0;
+}
