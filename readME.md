@@ -45,3 +45,8 @@ This repository contains step-by- step algorithms and c++ implementation for all
    top ← top - 1
    return data
   end procedure
+
+ # size() operation
+ begin procedure size
+  return top + 1
+ end procedure
