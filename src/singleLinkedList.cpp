@@ -69,7 +69,7 @@ void insert_at_mid(int position, int value)
   }
   // valid positions
   node* newNode = new node(value);
-  node *prev, *temp;
+  node *prev= startNode, *temp = startNode;
   if(position > 1 && position < countNode(startNode)){
     int count = 1;
     while(count < position){
@@ -186,6 +186,7 @@ void print()
   // the list is empty
   if(startNode == nullptr)
     throw std::out_of_range("the list is empty\n");
+    std::cout<<"\n";
   // the list is not empty 
   node *temp = startNode;
   while(temp != nullptr)
@@ -195,6 +196,7 @@ void print()
   }
   std::cout<<"\n";
 }
+node* getHeadNode()const{return startNode;}//for reverse printing
 // printing values in the list from right to left
 void rev_print(node* head)
 {
@@ -215,7 +217,7 @@ int min = startNode->data; // holds the minimum value
 int max = startNode->data; // holds the maximum value
 node* temp = startNode;
 // finding minimum and maximum
-while(temp->next != nullptr)
+while(temp != nullptr)
 {
   if(temp->data > max)
    max = temp->data;
@@ -236,14 +238,29 @@ while(temp->next != nullptr)
  list.insert_at_beg(23);
  list.insert_at_beg(25);
  list.insert_at_beg(12);
- //printing added values
+ //printing added value
  list.print();
+ //printing from right to left
+ list.rev_print(list.getHeadNode());
  //adding at the end of the list
  list.insert_at_end(14);
  list.insert_at_end(22);
  list.insert_at_end(8);
+ list.print();
  // adding at the middle
-list.insert_at_mid(3, 14);
+list.insert_at_mid(3, 15);
 list.insert_at_mid(2, 27);
+list.insert_at_mid(1, 16);
+//print before deletion operation
+list.print();
+list.max_and_min();// getting maximum value in the list
+list.delete_at_beg();// deleting the first value in the list = 16
+std::cout<<"\nafter deletion: ";
+list.print();
+list.delete_at_end(); //deletion of the last value = 8
+list.print();
+list.delete_at_mid(3);//deleting 25
+list.delete_node_with_value(14);// deletes the node with value 14
+list.print();
 return 0;
  }
