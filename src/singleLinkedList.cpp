@@ -14,7 +14,7 @@
    public:
    //constructor
    SlinkedList():startNode(nullptr){}
-   // destrector to free allcoted memory
+   // destrector to free allocated memory
    ~SlinkedList()
    {
      node* temp = startNode;

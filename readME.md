@@ -204,6 +204,93 @@ This repository contains step-by- step algorithms and c++ implementation for all
        receive start node as temp
         if temp is not null
         return 1+ countnode(temp->next)
+# 4. AVL tree data structure
+   this is a self balancing binary tree
 
-     
-              
+   # 1. height() operation
+     -this is a function that find the height of every node in a tree
+    begin operation Height
+    if the node is null
+     height = 0
+    else return height
+    end if
+    end procedure
+   
+   # 2. getBalance() operation 
+      -for getting the balancing factor of a node
+     begin getBalance procedure
+     if the node is null 
+       return 0
+     else return height(node->left) - height(node->right)
+   # 3. rightRotate() operation
+      begin procedure rightRotate
+          node* left = Node->left
+          node* middle = left->right
+          
+          left->right = node
+          Node->left = middle
+      update the height of left and Node
+        Node->height = 1+ max(height(Node->left), height(Node->right))
+        left->height = 1+ max(height(left->left), height(left->right))
+      return left
+      end procedure
+  # 4. leftRotation() operation
+     begin procedure leftRotate
+         node* right = Node->right
+         node* middle = right->left
+
+         right->left = node
+         node->right = middle
+    update the height of the left and node 
+      node->height = 1 + max(height(node->left), height(node->right))
+      right->height = 1+ max(height(right->left), height(right->right))
+    return right
+    end procedure
+ # 5. insert() operation
+    begin procedure insert
+      insert the value like a normal binary search
+      update the height
+      get the balance factor
+      rotate the node incase any unbalance scenario occured 
+ # 6. findMinValue() operation
+      -this function is used to find the minimum value on the right side of the node to be deleted
+       begin procedure findMinValue
+         return the left most node
+      end procedure
+ # 7. delete() operation
+      perform standart binary search tree deletion
+      update the height of the current node
+      get the balance factor
+      rotate the node incase of inbalance
+ # 8. pre order traversal operation
+      begin procedure traversal
+        visit the root and print data
+        traverse left subtree
+        traverse right subtree
+      end procedure
+
+ # 9. inorder traversal operation
+       begin procedure traversal
+         traverse left subtree
+         visit the root and print data
+         traverse right subtree
+       end procedure
+
+ # 10. postorder traversal operation
+       begin procedure traversal
+        traverse left subtree
+        traverse right subtree
+        visit the root and data
+       end procedure
+
+ # 11. minimum value search operation
+      begin procedure min
+       recurse on left child
+       if the left child is null root is the minimum
+      end procdure
+ # 12. maximum value  search operation
+      begin procedure maximum
+       visit the right subtree until it is null
+       the root is the maximum value
+      end procedure
+   
