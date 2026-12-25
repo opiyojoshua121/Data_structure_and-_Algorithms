@@ -184,7 +184,7 @@ class avlTree
  }
  void Delete(int value)
  {
-   deleteNode(root, value);
+   root = deleteNode(root, value);
  }
  // inorder traversal
  void inorder(Node* root)const
@@ -195,9 +195,45 @@ class avlTree
   std::cout<<root->data<<" ";
   inorder(root->right);
  }
- void inorderPrint(){
+ // inorder traversal
+ void preorder(Node* root)const
+ {
+   if(root == nullptr)return;
+   std::cout<<root->data<<" ";
+   preorder(root->left);
+   preorder(root->right);
+ }
+ //postorder traversal 
+ void postorder(Node* root)const
+ {
+   if(root == nullptr) return;
+   postorder(root->left);
+   postorder(root->right);
+   std::cout<<root->data<<" ";
+ }
+ void inorderPrint()const{
     inorder(root);
  }
+ void preorderPrint()const{preorder(root);}
+ void postorderPrint()const{postorder(root);}
+ //finds the minimum value in the tree
+ void min()const
+ {
+   Node* temp = root;
+   //check for the far most left node
+   while(temp->left != nullptr)
+     temp = temp->left;
+   std::cout<<"\nminimum value: "<<temp->data;
+ }
+ // finds the maximum value in the tree
+ void max()const{
+   Node* temp = root;
+   //checks for the far most right node
+   while(temp->right != nullptr)
+    temp = temp->right;
+   std::cout<<"\n maximum value: "<<temp->data;
+ }
+
 };
 int main(){
     avlTree tree;
@@ -209,7 +245,14 @@ int main(){
     tree.insert(20);
     std::cout<<"\nBefore deletion: ";
     tree.inorderPrint();
+    tree.Delete(12);
     std::cout<<"\nAfter deletion of 12: ";
     tree.inorderPrint(); 
+    std::cout<<"\n preorder printing: ";
+    tree.preorderPrint();
+    std::cout<<"\n postorder printing: ";
+    tree.postorderPrint();
+    tree.min();
+    tree.max();
     return 0;
 }
