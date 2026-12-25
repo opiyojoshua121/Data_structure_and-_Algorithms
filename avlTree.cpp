@@ -40,6 +40,15 @@ class avlTree
   if(node == nullptr) return 0;
   return height(node->left) - height(node->right);
  }
+ // node with minimum value for use in deletion
+ Node* minValueNode(Node* node)
+ {
+   Node* current = node;
+   //find the left most node
+   while(current->left != nullptr)
+     current = current->left;
+   return current;
+ }
  //perform right rotation
  Node* rightRotate(Node* node)
  {
@@ -114,6 +123,69 @@ class avlTree
  {
     root = insertValue(root, value);
  }
+ //node deletion
+ Node* deleteNode(Node* root, int value)
+ {
+   // normal standard BST deletion
+  if(root == nullptr) return root;
+  if(value < root->data) root->left = deleteNode(root->left, value);
+  else if(value > root->data) root->right = deleteNode(root->right, value);
+  else
+  { 
+   // deletion of node with no child
+   if(root == nullptr){
+      delete root;
+      return nullptr;
+   }
+   //deletion of node with right child
+   if(root->left == nullptr)
+   {
+     Node* temp = root->right;
+     delete root;
+     return temp;
+   }
+   //deletion of node with left child
+   if(root->right == nullptr)
+   {
+     Node* temp = root->left;
+     delete root;
+     return temp;
+   }
+    // deletion of node with two children 
+    Node* temp = minValueNode(root->right);
+    root->data = temp->data;
+    root->right = deleteNode(root->right, temp->data);
+  }
+  // update the height of the root node
+  root->height = 1 + std::max(height(root->left), height(root->right));
+
+  // get the balance factor
+  int balance = getBalance(root);
+
+  //left-left case
+  if(balance > 1 && getBalance(root->left) >= 0)
+    return rightRotate(root);
+  // left- right case
+  if(balance > 1 && getBalance(root->left) < 0)
+  {
+   root->left = leftRotate(root->left);
+   return rightRotate(root);
+  }
+   // right-right case
+   if(balance < -1 && getBalance(root->right) <= 0)
+     return leftRotate(root);
+   //right-left case 
+   if(balance < -1 && getBalance(root->right) > 0 )
+   {
+      root->right = rightRotate(root->right);
+      return leftRotate(root);
+   } 
+   return root;
+ }
+ void Delete(int value)
+ {
+   deleteNode(root, value);
+ }
  // inorder traversal
  void inorder(Node* root)const
  {
@@ -123,7 +195,7 @@ class avlTree
   std::cout<<root->data<<" ";
   inorder(root->right);
  }
- void print(){
+ void inorderPrint(){
     inorder(root);
  }
 };
@@ -135,5 +207,9 @@ int main(){
     tree.insert(11);
     tree.insert(9);
     tree.insert(20);
-    tree.print();
+    std::cout<<"\nBefore deletion: ";
+    tree.inorderPrint();
+    std::cout<<"\nAfter deletion of 12: ";
+    tree.inorderPrint(); 
+    return 0;
 }
