@@ -1,5 +1,6 @@
 #include<iostream>
 #include<algorithm>
+#include<vector>
 class avlTree
 {
  private:
@@ -233,7 +234,31 @@ class avlTree
     temp = temp->right;
    std::cout<<"\n maximum value: "<<temp->data;
  }
+ // level order traversal
+ void levelOrder(Node* root, int level, std::vector<std::vector<int>> &levels){
+   if(root == nullptr) return;
+   //create the storage of level if needed
+   if(levels.size() <= level)
+      levels.push_back({});
+   
+   //store the current node at its level
+   levels[level].push_back(root->data);
 
+   //recursively process left and right subtrees
+   levelOrder(root->left, level+1, levels);
+   levelOrder(root->right, level+1, levels);
+ }
+ // level order printing
+ void printLevelOrder()
+ {
+  std::vector<std::vector<int>> levels;
+  levelOrder(root, 0, levels);
+  //print all the values 
+  for(auto &level: levels){
+    for(int value: level)
+    std::cout<<value<<" ";
+  }
+ }
 };
 int main(){
     avlTree tree;
@@ -252,6 +277,8 @@ int main(){
     tree.preorderPrint();
     std::cout<<"\n postorder printing: ";
     tree.postorderPrint();
+    std::cout<<"\n level order printing: ";
+    tree.printLevelOrder();
     tree.min();
     tree.max();
     return 0;

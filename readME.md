@@ -293,4 +293,12 @@ This repository contains step-by- step algorithms and c++ implementation for all
        visit the right subtree until it is null
        the root is the maximum value
       end procedure
-   
+ # 13. level order traversal operation
+      begin procedure level order traversal
+          create an empty levels list to store nodes according to their levels
+          start a recursive traversal from the root node with 0 level
+          for each node create a new list for its level if it does not already exist
+          add the current node's value to the levels[level]
+          recursively process the left and right children with level + 1
+          after traversal, combine all level-wise lists into one and return
+      end procedure
