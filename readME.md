@@ -302,3 +302,27 @@ This repository contains step-by- step algorithms and c++ implementation for all
           recursively process the left and right children with level + 1
           after traversal, combine all level-wise lists into one and return
       end procedure
+
+# 5. graph data structure
+
+ # 1. adjacency matrix representation
+   - it is a way of represention graph using boolean matrix
+   -adjacencey matrix is used to represent connections between vertices
+  # a. undirected graph
+       add the edges of the graph i.e
+       mat[i][j] = weight 
+       ma[j][i] = weight // included since the graph is undirected
+  # b.directed graph
+     add the edges of the graph i.e
+       mat[i][j] = weight // for the edge directed from i to j
+
+ # 2. adjacency list representation
+   - it is an array whose size is equal to the number of vertices
+   - used to store edges between two vertices
+  # a. undirected graph
+    add the edges of the adjacency list i.e
+      list[i] = j
+      list[j] = i // included since it's undirected
+  # b. directed graph
+    add the edges of the adjacency list i.e
+     list[i] = j // for the edge directed from i to j  
